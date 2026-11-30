@@ -29,12 +29,12 @@ function SkylineChart({ candles = [] }) {
       <svg className="skyline" viewBox="0 0 900 300" preserveAspectRatio="none" role="img">
         <defs>
           <linearGradient id="mountainFill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#6C5CE7" stopOpacity="0.46" />
-            <stop offset="100%" stopColor="#6C5CE7" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#2FA89A" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#2FA89A" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id="ridgeLine" x1="0" x2="1">
             <stop offset="0%" stopColor="#3DD68C" />
-            <stop offset="58%" stopColor="#6C5CE7" />
+            <stop offset="58%" stopColor="#2FA89A" />
             <stop offset="100%" stopColor="#E8B44D" />
           </linearGradient>
         </defs>
@@ -54,7 +54,7 @@ function Ticker() {
   return <div className="ticker" aria-label="Live market ticker"><div className="ticker-track">{tickerItems.concat(tickerItems).map((item, index) => <span className="ticker-item" key={`${item.symbol}-${index}`}><b>{item.symbol}</b><span>{item.price}</span><em className={item.direction}>{item.change}</em></span>)}</div></div>
 }
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api/v1' : 'http://localhost:8000/api/v1')
 
 async function apiRequest(path, options = {}) {
   let response
@@ -114,7 +114,7 @@ function PortfolioPage({ user }) {
   const cash = portfolio?.cash_balance ?? '1000000.00'
   const total = portfolio?.total_value ?? cash
   const positions = portfolio?.positions || []
-  const allocation = [{ label: 'NABIL', value: 31, color: '#6C5CE7' }, { label: 'NICA', value: 24, color: '#3DD68C' }, { label: 'SCB', value: 18, color: '#E8B44D' }, { label: 'Cash', value: 27, color: '#394254' }]
+  const allocation = [{ label: 'NABIL', value: 31, color: '#2FA89A' }, { label: 'NICA', value: 24, color: '#3DD68C' }, { label: 'SCB', value: 18, color: '#E8B44D' }, { label: 'Cash', value: 27, color: '#394254' }]
   return <section className="app-page"><div className="page-heading"><div><p className="eyebrow">CAPITAL / OVERVIEW</p><h1>Your practice <span>portfolio.</span></h1><p className="hero-copy">A clear view of virtual capital, allocation, and performance. Nothing here touches real securities.</p></div><span className="data-badge">DATABASE PORTFOLIO</span></div>{error && <p className="form-error">{error}</p>}<div className="portfolio-summary"><div className="panel balance-card"><span>Net portfolio value</span><strong className="metric-number">NPR {Number(total).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong><em className="positive">Persisted account value</em></div><div className="panel balance-card"><span>Unrealized P&amp;L</span><strong className="metric-number positive">+NPR {Number(portfolio?.unrealized_pl || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong><small>{positions.length} open positions</small></div><div className="panel balance-card"><span>Cash available</span><strong className="metric-number">NPR {Number(cash).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong><small>Available buying power</small></div></div><div className="portfolio-layout"><div className="panel allocation-panel"><div className="panel-heading compact"><div><p className="eyebrow">POSITIONS</p><h2>Capital at work</h2></div></div><div className="position-table">{positions.length ? positions.map(position => <div className="position-row" key={position.symbol}><span><b>{position.symbol}</b><small>{position.company_name}</small></span><span className="mono">{position.quantity}</span><span className="mono">{Number(position.average_price).toFixed(2)}</span><span className="mono">{Number(position.current_price).toFixed(2)}</span><span className="positive mono">+{Number(position.unrealized_pl).toFixed(2)}</span></div>) : <div className="empty-state"><p>No positions yet. Place a paper order to begin.</p></div>}</div></div><div className="panel performance-panel"><p className="eyebrow">ACCOUNT LEDGER</p><h2>Realized P&amp;L</h2><strong className="metric-number positive">NPR {Number(portfolio?.realized_pl || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong><p className="performance-note">All orders and cash movements are stored in the backend database.</p></div></div></section>
 }
 

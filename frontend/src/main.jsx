@@ -54,7 +54,7 @@ function Ticker() {
   return <div className="ticker" aria-label="Live market ticker"><div className="ticker-track">{tickerItems.concat(tickerItems).map((item, index) => <span className="ticker-item" key={`${item.symbol}-${index}`}><b>{item.symbol}</b><span>{item.price}</span><em className={item.direction}>{item.change}</em></span>)}</div></div>
 }
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api/v1' : 'http://localhost:8000/api/v1')
 
 async function apiRequest(path, options = {}) {
   let response
